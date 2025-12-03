@@ -8,7 +8,8 @@ A modern, full-featured blog platform built with React, TypeScript, and Supabase
 - 🗂️ **Category System** - Organize articles into categories
 - 🔍 **Search Functionality** - Search articles by title and content
 - 👤 **Admin Panel** - Secure admin interface for content management
-- 🎨 **Modern UI** - Beautiful, responsive design with dark mode support
+- 🎨 **Modern UI** - Beautiful, responsive design with Tailwind CSS
+- 🌙 **Dark Mode** - Light, dark, and system theme options with persistent preference
 - 💾 **Database Storage** - Permanent storage with Supabase PostgreSQL
 - 🔐 **Authentication** - Secure admin authentication with Supabase Auth
 - 📱 **Responsive Design** - Works seamlessly on desktop and mobile
@@ -187,6 +188,7 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions and do
 - [Deployment Guide](./DEPLOYMENT.md) - How to deploy and set up custom domain
 - [Database Schema](./DATABASE_SCHEMA.md) - Complete database documentation
 - [Environment Setup](./ENVIRONMENT_SETUP.md) - Environment variables guide
+- [Dark Mode Guide](./DARK_MODE_GUIDE.md) - Dark mode implementation and customization
 - [Development Progress](./TODO.md) - Current development status
 
 ## 🤝 Contributing
@@ -210,6 +212,7 @@ For issues or questions:
 - [x] Database migration from JSON to Supabase
 - [x] Admin authentication with Supabase Auth
 - [x] Complete CRUD operations
+- [x] Dark mode with light/dark/system themes
 - [ ] Image upload functionality
 - [ ] Comment system
 - [ ] Social media sharing

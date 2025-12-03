@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { LogOut, Menu, X, User, LayoutDashboard } from 'lucide-react';
 import { useState } from 'react';
+import { ThemeToggle } from './ThemeToggle';
 
 export default function Header() {
   const { user, signOut } = useAuth();
@@ -43,6 +44,7 @@ export default function Header() {
           </nav>
 
           <div className="hidden xl:flex items-center space-x-4">
+            <ThemeToggle />
             {user ? (
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2 text-sm">
@@ -61,12 +63,14 @@ export default function Header() {
             )}
           </div>
 
-          <button
-            className="xl:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="xl:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
         {mobileMenuOpen && (
