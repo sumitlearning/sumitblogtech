@@ -1,92 +1,221 @@
-# Welcome to Your Miaoda Project
+# Tech Blog - Modern Blog Platform
 
-## Project Info
+A modern, full-featured blog platform built with React, TypeScript, and Supabase. Features a beautiful UI, admin panel, and permanent database storage.
 
-## Project Directory
+## ✨ Features
+
+- 📝 **Article Management** - Create, edit, and publish articles with Markdown support
+- 🗂️ **Category System** - Organize articles into categories
+- 🔍 **Search Functionality** - Search articles by title and content
+- 👤 **Admin Panel** - Secure admin interface for content management
+- 🎨 **Modern UI** - Beautiful, responsive design with dark mode support
+- 💾 **Database Storage** - Permanent storage with Supabase PostgreSQL
+- 🔐 **Authentication** - Secure admin authentication with Supabase Auth
+- 📱 **Responsive Design** - Works seamlessly on desktop and mobile
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js ≥ 20
+- npm ≥ 10
+- Supabase account
+
+### Installation
+
+1. **Clone or download the repository**
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   
+   Create a `.env` file in the root directory:
+   ```env
+   VITE_SUPABASE_URL=your-supabase-url
+   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+   VITE_APP_ID=your-app-id
+   VITE_API_ENV=development
+   ```
+   
+   See [ENVIRONMENT_SETUP.md](./ENVIRONMENT_SETUP.md) for detailed instructions.
+
+4. **Start the development server**
+   ```bash
+   npm run dev -- --host 127.0.0.1
+   ```
+   
+   Or if that fails:
+   ```bash
+   npx vite --host 127.0.0.1
+   ```
+
+5. **Access the application**
+   - Public site: http://127.0.0.1:5173
+   - Admin panel: http://127.0.0.1:5173/admin/login
+
+## 📦 Database Setup
+
+This application uses Supabase for permanent data storage.
+
+### Initial Setup
+
+The database is already configured with:
+- ✅ 8 pre-populated categories
+- ✅ 18 sample articles
+- ✅ Complete schema with RLS policies
+
+### Creating an Admin User
+
+To access the admin panel, you need to create an admin user:
+
+1. Go to your Supabase project dashboard
+2. Navigate to Authentication → Users
+3. Click "Add user" and create a new user
+4. Go to Table Editor → `profiles`
+5. Insert a new row with:
+   - `id`: The user's UUID from auth.users
+   - `email`: User's email
+   - `username`: Choose a username
+   - `role`: Select `admin`
+
+See [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) for complete database documentation.
+
+## 🏗️ Project Structure
 
 ```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── eslint.config.js # ESLint configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
+├── README.md                  # This file
+├── DEPLOYMENT.md              # Deployment and hosting guide
+├── DATABASE_SCHEMA.md         # Database schema documentation
+├── ENVIRONMENT_SETUP.md       # Environment variables guide
+├── TODO.md                    # Development progress tracker
+├── public/                    # Static assets
+│   ├── favicon.png
+│   └── images/
+├── src/
+│   ├── components/            # React components
+│   │   ├── auth/             # Authentication components
+│   │   ├── common/           # Shared components
+│   │   └── ui/               # shadcn/ui components
+│   ├── db/                   # Database configuration
+│   │   ├── api.ts            # API functions
+│   │   └── supabase.ts       # Supabase client
+│   ├── pages/                # Page components
+│   │   ├── admin/            # Admin panel pages
+│   │   ├── Article.tsx       # Article detail page
+│   │   ├── Category.tsx      # Category page
+│   │   └── Home.tsx          # Home page
+│   ├── types/                # TypeScript types
+│   │   ├── database.ts       # Database types
+│   │   └── types.ts          # Application types
+│   ├── App.tsx               # Main app component
+│   ├── main.tsx              # Entry point
+│   └── routes.tsx            # Route configuration
+├── supabase/
+│   └── migrations/           # Database migrations
+└── package.json
 ```
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-Vite, TypeScript, React, Supabase
+- **Frontend Framework:** React 18 with TypeScript
+- **Build Tool:** Vite
+- **UI Components:** shadcn/ui
+- **Styling:** Tailwind CSS
+- **Database:** Supabase (PostgreSQL)
+- **Authentication:** Supabase Auth
+- **Routing:** React Router
+- **Form Handling:** React Hook Form
+- **Markdown:** React Markdown
 
-## Development Guidelines
+## 📝 Development
 
-### How to edit code locally?
+### Available Scripts
 
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
+```bash
+# Start development server
+npm run dev
 
-### Environment Requirements
+# Build for production
+npm run build
 
-```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
-```
+# Run linter
+npm run lint
 
-### Installing Node.js on Windows
-
-```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
-
-### Installing Node.js on macOS
-
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
+# Preview production build
+npm run preview
 ```
 
-### After installation, follow these steps:
+### Code Quality
 
-```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
-```
+The project uses:
+- TypeScript for type safety
+- ESLint for code linting
+- Biome for code formatting
+- Tailwind CSS for styling
 
-### How to develop backend services?
+## 🚀 Deployment
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
+### Deploy to Vercel (Recommended)
 
-## Learn More
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Add environment variables
+4. Deploy
 
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+### Deploy to Netlify
+
+1. Push your code to GitHub
+2. Import project in Netlify
+3. Add environment variables
+4. Deploy
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions and domain setup.
+
+## 🔐 Security
+
+- Row Level Security (RLS) enabled on all tables
+- Admin-only access to content management
+- Secure authentication with Supabase Auth
+- Environment variables for sensitive data
+- HTTPS enforced in production
+
+## 📚 Documentation
+
+- [Deployment Guide](./DEPLOYMENT.md) - How to deploy and set up custom domain
+- [Database Schema](./DATABASE_SCHEMA.md) - Complete database documentation
+- [Environment Setup](./ENVIRONMENT_SETUP.md) - Environment variables guide
+- [Development Progress](./TODO.md) - Current development status
+
+## 🤝 Contributing
+
+This is a personal project, but suggestions and feedback are welcome!
+
+## 📄 License
+
+This project is private and proprietary.
+
+## 🆘 Support
+
+For issues or questions:
+1. Check the documentation files
+2. Review Supabase logs
+3. Check browser console for errors
+4. Review [Supabase documentation](https://supabase.com/docs)
+
+## 🎯 Roadmap
+
+- [x] Database migration from JSON to Supabase
+- [x] Admin authentication with Supabase Auth
+- [x] Complete CRUD operations
+- [ ] Image upload functionality
+- [ ] Comment system
+- [ ] Social media sharing
+- [ ] SEO optimization
+- [ ] Analytics integration
+
+---
+
+**Built with ❤️ using React, TypeScript, and Supabase**

@@ -26,7 +26,7 @@ export default function ArticlesManagement() {
   const { toast } = useToast();
   const [articles, setArticles] = useState<ArticleWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
 
   useEffect(() => {
     if (user?.role !== 'admin') {

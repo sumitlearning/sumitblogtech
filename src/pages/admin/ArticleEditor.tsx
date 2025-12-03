@@ -33,7 +33,7 @@ export default function ArticleEditor() {
       slug: '',
       content: '',
       excerpt: '',
-      category_id: '',
+      category_id: 0,
       featured_image: '',
       published: false,
       published_at: undefined,
@@ -70,7 +70,7 @@ export default function ArticleEditor() {
     try {
       setInitialLoading(true);
       const articles = await articlesApi.getAllArticles();
-      const article = articles.find(a => a.id === articleId);
+      const article = articles.find(a => a.id === Number(articleId));
       
       if (!article) {
         toast({
@@ -87,7 +87,7 @@ export default function ArticleEditor() {
         slug: article.slug,
         content: article.content,
         excerpt: article.excerpt || '',
-        category_id: article.category_id || '',
+        category_id: article.category_id || 0,
         featured_image: article.featured_image || '',
         published: article.published,
         published_at: article.published_at || undefined,
@@ -123,19 +123,25 @@ export default function ArticleEditor() {
     setLoading(true);
 
     try {
+      const slug = data.slug || data.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+
       const submitData = {
         ...data,
+        slug,
         published: !isDraft && data.published,
       };
 
       if (id) {
-        await articlesApi.updateArticle(id, submitData);
+        await articlesApi.updateArticle(Number(id), submitData);
         toast({
           title: 'Success',
           description: isDraft ? 'Draft saved successfully.' : 'Article updated successfully.',
         });
       } else {
-        await articlesApi.createArticle(submitData);
+        await articlesApi.createArticle(submitData as any);
         toast({
           title: 'Success',
           description: isDraft ? 'Draft saved successfully.' : 'Article created successfully.',

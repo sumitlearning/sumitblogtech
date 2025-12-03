@@ -20,9 +20,16 @@ export default function CategoriesManagement() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [editCategory, setEditCategory] = useState<Category | null>(null);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [formData, setFormData] = useState({ name: '', description: '' });
+
+  const generateSlug = (name: string) => {
+    return name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  };
 
   useEffect(() => {
     if (user?.role !== 'admin') {
@@ -78,13 +85,21 @@ export default function CategoriesManagement() {
 
     try {
       if (editCategory) {
-        await categoriesApi.updateCategory(editCategory.id, { name: formData.name, description: formData.description });
+        await categoriesApi.updateCategory(editCategory.id, { 
+          name: formData.name, 
+          slug: generateSlug(formData.name),
+          description: formData.description 
+        });
         toast({
           title: 'Success',
           description: 'Category updated successfully.',
         });
       } else {
-        await categoriesApi.createCategory({ name: formData.name, description: formData.description });
+        await categoriesApi.createCategory({ 
+          name: formData.name, 
+          slug: generateSlug(formData.name),
+          description: formData.description 
+        });
         toast({
           title: 'Success',
           description: 'Category created successfully.',

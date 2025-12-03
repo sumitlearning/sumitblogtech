@@ -24,23 +24,44 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // Check if user is already logged in
-    const currentUser = authApi.getCurrentUser();
-    setUser(currentUser);
-    setLoading(false);
+    const loadUser = async () => {
+      const currentUser = await authApi.getCurrentUser();
+      if (currentUser) {
+        setUser({
+          id: currentUser.id,
+          username: currentUser.email?.split('@')[0] || '',
+          email: currentUser.email || '',
+          name: currentUser.user_metadata?.name || '',
+          role: 'admin', // Will be checked via authApi.isAdmin()
+        });
+      }
+      setLoading(false);
+    };
+    loadUser();
   }, []);
 
-  const login = async (username: string, password: string): Promise<boolean> => {
-    const result = await authApi.login(username, password);
-    if (result.success && result.user) {
-      setUser(result.user);
-      localStorage.setItem('admin_user', JSON.stringify(result.user));
-      return true;
+  const login = async (email: string, password: string): Promise<boolean> => {
+    try {
+      const result = await authApi.login(email, password);
+      if (result.user) {
+        setUser({
+          id: result.user.id,
+          username: result.user.email?.split('@')[0] || '',
+          email: result.user.email || '',
+          name: result.user.user_metadata?.name || '',
+          role: 'admin',
+        });
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Login error:', error);
+      return false;
     }
-    return false;
   };
 
-  const signOut = () => {
-    authApi.logout();
+  const signOut = async () => {
+    await authApi.logout();
     setUser(null);
   };
 
