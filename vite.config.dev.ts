@@ -1,4 +1,5 @@
 
+    import * as vite from 'vite';
     import { defineConfig, loadConfigFromFile } from "vite";
     import type { Plugin, ConfigEnv } from "vite";
     import tailwindcss from "tailwindcss";
@@ -8,7 +9,8 @@
     import {
       makeTagger,
       injectedGuiListenerPlugin,
-      injectOnErrorPlugin
+      injectOnErrorPlugin,
+      monitorPlugin
     } from "miaoda-sc-plugin";
 
     const env: ConfigEnv = { command: "serve", mode: "development" };
@@ -16,8 +18,21 @@
     const result = await loadConfigFromFile(env, configFile);
     const userConfig = result?.config;
 
+    const viteVersionInfo = {
+      version: vite.version,
+      rollupVersion: (vite as any).rollupVersion ?? null,
+      rolldownVersion: (vite as any).rolldownVersion ?? null,
+      isRolldownVite: 'rolldownVersion' in vite
+    };
+
     export default defineConfig({
       ...userConfig,
+      define: {
+        __VITE_INFO__: JSON.stringify(viteVersionInfo),
+        ...(userConfig?.define || {})
+      },
+      // 将 Vite 缓存目录设置为项目本地目录，避免在 /workspace/node_modules/ 下创建
+      cacheDir: path.resolve(__dirname, "node_modules/.vite"),
       plugins: [
         makeTagger(),
         injectedGuiListenerPlugin({
@@ -111,7 +126,15 @@
     };
   }
 },
-
+,
+        monitorPlugin(
+          {
+            scriptSrc: 'https://miaoda-resource-static.s3cdn.medo.dev/sentry/browser.sentry.min.js',
+            sentryDsn: 'https://e3c07b90fcb5207f333d50ac24a99d3e@sentry.miaoda.cn/233',
+            environment: 'undefined',
+            appId: 'app-7udf5hcfjxmp'
+          }
+        )
       ]
     });
     
